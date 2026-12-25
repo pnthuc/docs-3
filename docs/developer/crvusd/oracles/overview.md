@@ -4,7 +4,7 @@ As crvUSD markets use internal oracles, they utilize in-house liquidity pools to
 
 :::vyper[`CryptoWithStablePrice*.vy`]
 
-Each market has its own oracle contract. Source code is available on [GitHub](https://github.com/curvefi/curve-stablecoin/tree/master/curve_stablecoin/price_oracles). Relevant deployments can be found [here](../../deployments.md).
+Each market has its own oracle contract. Legacy `CryptoWithStablePrice*.vy` source code is archived on [GitHub](https://github.com/curvefi/curve-stablecoin/tree/0f6351437657787b867aec8c2ea0c1717e783d23/curve_stablecoin/price_oracles) (newer v2 oracle contracts live in [`price_oracles/v2`](https://github.com/curvefi/curve-stablecoin/tree/master/curve_stablecoin/price_oracles/v2)). Relevant deployments can be found [here](../../deployments.md).
 
 :::
 
@@ -27,12 +27,14 @@ The `CryptoWithStablePrice` oracle family is specifically designed for **crvUSD 
 
 | Variant | Collateral | Vyper | Pools | TVL Weighting |
 | ------- | ---------- | ----- | ----- | ------------- |
-| [`CryptoWithStablePrice`](https://github.com/curvefi/curve-stablecoin/blob/master/curve_stablecoin/price_oracles/CryptoWithStablePrice.vy) | sfrxETH | `0.3.10` | 2 tricrypto + 2 stableswap | Yes |
-| [`CryptoWithStablePriceTBTC`](https://github.com/curvefi/curve-stablecoin/blob/master/curve_stablecoin/price_oracles/CryptoWithStablePriceTBTC.vy) | tBTC | `0.3.10` | 2 tricrypto + 2 stableswap | Yes |
-| [`CryptoWithStablePriceWstethN`](https://github.com/curvefi/curve-stablecoin/blob/master/curve_stablecoin/price_oracles/CryptoWithStablePriceWstethN.vy) | wstETH | `0.3.10` | 2 tricrypto + 2 stableswap + staked swap | Yes |
-| [`CryptoWithStablePriceWBTC`](https://github.com/curvefi/curve-stablecoin/blob/master/curve_stablecoin/price_oracles/CryptoWithStablePriceWBTC.vy) | WBTC | `0.3.10` | 2 tricrypto + 2 stableswap | Yes |
-| [`CryptoWithStablePriceAndChainlink`](https://github.com/curvefi/curve-stablecoin/blob/master/curve_stablecoin/price_oracles/CryptoWithStablePriceAndChainlink.vy) | ETH | `0.3.10` | 1 tricrypto + 1 stableswap | No |
-| [`CryptoWithStablePriceFrxethN`](https://github.com/curvefi/curve-stablecoin/blob/master/curve_stablecoin/price_oracles/CryptoWithStablePriceFrxethN.vy) | sfrxETH v2 | `0.3.10` | 2 tricrypto + 2 stableswap + staked swap | Yes |
+| [`CryptoWithStablePrice`](https://github.com/curvefi/curve-stablecoin/blob/0f6351437657787b867aec8c2ea0c1717e783d23/curve_stablecoin/price_oracles/CryptoWithStablePrice.vy) | sfrxETH | `0.3.10` | 2 tricrypto + 2 stableswap | Yes |
+| [`CryptoWithStablePriceTBTC`](https://github.com/curvefi/curve-stablecoin/blob/0f6351437657787b867aec8c2ea0c1717e783d23/curve_stablecoin/price_oracles/CryptoWithStablePriceTBTC.vy) | tBTC | `0.3.10` | 2 tricrypto + 2 stableswap | Yes |
+| [`CryptoWithStablePriceWstethN`](https://github.com/curvefi/curve-stablecoin/blob/0f6351437657787b867aec8c2ea0c1717e783d23/curve_stablecoin/price_oracles/CryptoWithStablePriceWstethN.vy) | wstETH | `0.3.10` | 2 tricrypto + 2 stableswap + staked swap | Yes |
+| [`CryptoWithStablePriceWBTC`](https://github.com/curvefi/curve-stablecoin/blob/0f6351437657787b867aec8c2ea0c1717e783d23/curve_stablecoin/price_oracles/CryptoWithStablePriceWBTC.vy) | WBTC | `0.3.10` | 2 tricrypto + 2 stableswap | Yes |
+| [`CryptoWithStablePriceAndChainlink`](https://github.com/curvefi/curve-stablecoin/blob/0f6351437657787b867aec8c2ea0c1717e783d23/curve_stablecoin/price_oracles/CryptoWithStablePriceAndChainlink.vy) | ETH | `0.3.10` | 1 tricrypto + 1 stableswap | No |
+| [`CryptoWithStablePriceFrxethN`](https://github.com/curvefi/curve-stablecoin/blob/0f6351437657787b867aec8c2ea0c1717e783d23/curve_stablecoin/price_oracles/CryptoWithStablePriceFrxethN.vy) | sfrxETH v2 | `0.3.10` | 2 tricrypto + 2 stableswap + staked swap | Yes |
+
+For comparing external Ethereum price oracle networks alongside Chainlink when evaluating safety-bound feeds, see the community-maintained [Chain.Love Ethereum oracles directory](https://eth.chain.love/toolbox/oracles) (third-party directory; feed availability and supported networks vary by provider).
 
 Not all crvUSD markets use `CryptoWithStablePrice*` oracles. Some markets use oracle contracts from the `CryptoFromPool*` family, which are shared with the lending system:
 
